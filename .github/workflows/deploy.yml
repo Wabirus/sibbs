@@ -1,0 +1,66 @@
+name: Deploy to cPanel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pull and Deploy via cPanel API
+        env:
+          CPANEL_HOST: "wearesibbs.com"
+          CPANEL_USER: "wearesibbs"
+          CPANEL_API_TOKEN: "U58UKUOR5QW3QY46HG81MJ0L58EP3359"
+          APP_ROOT: "/home/wearesibbs/repositories/sibbs"
+        run: |
+          set -euo pipefail
+
+          if [ -z "${CPANEL_HOST:-}" ] || [ -z "${CPANEL_USER:-}" ] || [ -z "${CPANEL_API_TOKEN:-}" ] || [ -z "${APP_ROOT:-}" ]; then
+            echo "ERROR: CPANEL_HOST, CPANEL_USER, CPANEL_API_TOKEN, and APP_ROOT secrets must all be set."
+            exit 1
+          fi
+
+          # Normalize CPANEL_HOST in case https:// or :2083 was included
+          HOST="${CPANEL_HOST#https://}"
+          HOST="${HOST#http://}"
+          HOST="${HOST%%/*}"
+          HOST="${HOST%%:*}"
+
+          BASE_URL="https://${HOST}:2083/execute"
+          AUTH_HEADER="Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}"
+
+          echo "==> Pulling latest changes on cPanel (VersionControl/update)"
+          UPDATE_RES=$(curl -sS --fail-with-body --get \
+            -H "$AUTH_HEADER" \
+            --data-urlencode "repository_root=${APP_ROOT}" \
+            --data-urlencode "branch=main" \
+            "${BASE_URL}/VersionControl/update")
+
+          echo "$UPDATE_RES" | jq .
+          if [ "$(echo "$UPDATE_RES" | jq -r '.status')" != "1" ]; then
+            echo "ERROR: cPanel git pull failed."
+            exit 1
+          fi
+
+          echo "==> Triggering .cpanel.yml deployment (VersionControlDeployment/create)"
+          DEPLOY_RES=$(curl -sS --fail-with-body --get \
+            -H "$AUTH_HEADER" \
+            --data-urlencode "repository_root=${APP_ROOT}" \
+            "${BASE_URL}/VersionControlDeployment/create")
+
+          echo "$DEPLOY_RES" | jq .
+          if [ "$(echo "$DEPLOY_RES" | jq -r '.status')" != "1" ]; then
+            echo "ERROR: cPanel deployment trigger failed."
+            exit 1
+          fi
+
+          echo "==> Deployment queued on cPanel! Check cPanel -> Git Version Control -> Manage -> Pull or Deploy for logs."
