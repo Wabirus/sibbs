@@ -40,8 +40,8 @@ else
   npm ci --include=dev --no-audit --no-fund
 fi
 
-echo "==> Building Next.js application (npm run build)"
-npm run build
+echo "==> Building Next.js application (webpack bundler for cPanel symlink compatibility)"
+npx next build --webpack
 
 # Keep git working tree clean so future cPanel Git deployments aren't blocked
 git checkout -- package-lock.json next-env.d.ts 2>/dev/null || true

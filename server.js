@@ -2,7 +2,9 @@ const { createServer } = require("http");
 const { parse } = require("url");
 const next = require("next");
 
-const dev = process.env.NODE_ENV !== "production";
+// Always run in production mode on cPanel so Next.js serves the built .next/
+// folder instead of starting the Turbopack dev server at runtime.
+const dev = false;
 const hostname = process.env.HOSTNAME || "localhost";
 const port = parseInt(process.env.PORT || "3000", 10);
 
