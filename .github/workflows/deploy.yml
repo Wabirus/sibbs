@@ -17,10 +17,10 @@ jobs:
     steps:
       - name: Pull and Deploy via cPanel API
         env:
-          CPANEL_HOST: "wearesibbs.com"
-          CPANEL_USER: "wearesibbs"
-          CPANEL_API_TOKEN: "U58UKUOR5QW3QY46HG81MJ0L58EP3359"
-          APP_ROOT: "/home/wearesibbs/repositories/sibbs"
+          CPANEL_HOST: "${{ secrets.CPANEL_HOST }}"
+          CPANEL_USER: "${{ secrets.CPANEL_USER }}"
+          CPANEL_API_TOKEN: "${{ secrets.CPANEL_API_TOKEN }}"
+          APP_ROOT: "${{ secrets.APP_ROOT }}"
         run: |
           set -euo pipefail
 
