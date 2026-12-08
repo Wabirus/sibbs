@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ContactPageForm from "@/components/ContactPageForm";
 
 export const metadata: Metadata = {
     title: "Contact Us — Get in Touch with SIBBS Real Estate",
@@ -94,43 +95,7 @@ export default function ContactPage() {
                             <h3 className="text-2xl font-bold font-raleway text-gray-900 mb-2">Send us a Message</h3>
                             <p className="text-gray-500 mb-8">We usually respond within 24 hours.</p>
 
-                            <form action="mailto:info@wearesibbs.com" method="post" encType="text/plain" className="space-y-6">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div>
-                                        <label className="block text-sm font-bold text-gray-700 mb-2">First Name</label>
-                                        <input name="First Name" type="text" required className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm font-bold text-gray-700 mb-2">Last Name</label>
-                                        <input name="Last Name" type="text" required className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-bold text-gray-700 mb-2">Email</label>
-                                    <input name="Email" type="email" required className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-bold text-gray-700 mb-2">Subject</label>
-                                    <select name="Subject" required className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all appearance-none">
-                                        <option>General Inquiry</option>
-                                        <option>Buying a Property</option>
-                                        <option>Selling a Property</option>
-                                        <option>Investment Advice</option>
-                                        <option>Careers</option>
-                                    </select>
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-bold text-gray-700 mb-2">Message</label>
-                                    <textarea name="Message" required rows={4} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all resize-none"></textarea>
-                                </div>
-
-                                <button type="submit" className="w-full bg-gray-900 text-white font-bold py-4 rounded-lg hover:bg-gray-800 transition-colors shadow-lg shadow-gray-900/10">
-                                    Send Message
-                                </button>
-                            </form>
+                            <ContactPageForm />
                         </div>
 
                     </div>

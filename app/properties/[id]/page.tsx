@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PropertyInquiryForm from "@/components/PropertyInquiryForm";
 import { properties } from "@/data/properties";
 import type { Metadata, ResolvingMetadata } from "next";
 
@@ -247,14 +248,7 @@ export default async function PropertyDetail({
                             {/* Inquiry Form */}
                             <div className="bg-gray-50 p-6 rounded-2xl border border-gray-100">
                                 <h3 className="font-bold text-gray-900 mb-4">Request a Viewing</h3>
-                                <form className="space-y-4">
-                                    <input type="text" placeholder="Your Name" className="w-full p-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm" />
-                                    <input type="email" placeholder="Email Address" className="w-full p-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm" />
-                                    <textarea rows={3} placeholder="I'm interested in this property..." className="w-full p-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm resize-none"></textarea>
-                                    <button className="w-full bg-primary text-white font-bold py-3.5 rounded-xl hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20 mt-2">
-                                        Send Inquiry
-                                    </button>
-                                </form>
+                                <PropertyInquiryForm propertyName={property.name} />
                             </div>
 
                         </div>

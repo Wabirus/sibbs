@@ -51,6 +51,9 @@ export default function Contact() {
     phone: "",
     message: "",
   });
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -62,11 +65,38 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const mailtoLink = `mailto:info@wearesibbs.com?subject=New Message from ${formData.name}&body=Name: ${formData.name}%0AEmail: ${formData.email}%0APhone: ${formData.phone}%0A%0AMessage:%0A${formData.message}`;
-    window.location.href = mailtoLink;
-    setFormData({ name: "", email: "", phone: "", message: "" });
+    setStatus("submitting");
+    setErrorMessage("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          website,
+          subject: "Homepage Contact Inquiry",
+          source: "Homepage Contact Section",
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to send message.");
+      }
+
+      setStatus("success");
+      setFormData({ name: "", email: "", phone: "", message: "" });
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please email info@wearesibbs.com directly."
+      );
+    }
   };
 
   return (
@@ -164,6 +194,17 @@ export default function Contact() {
               transition={springGentle}
             >
               <h3 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h3>
+              {/* Honeypot field for spam bots */}
+              <input
+                type="text"
+                name="website"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
                 <div>
                   <label
@@ -241,11 +282,36 @@ export default function Contact() {
                 />
               </div>
 
+              {status === "success" && (
+                <div
+                  role="status"
+                  className="mb-5 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm font-medium"
+                >
+                  Thank you! Your message has been sent. We&apos;ll get back to you within 24 hours.
+                </div>
+              )}
+
+              {status === "error" && (
+                <div
+                  role="alert"
+                  className="mb-5 p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm font-medium"
+                >
+                  {errorMessage}
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="w-full sm:w-auto bg-primary text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-primary-light hover:shadow-lg transition-all duration-300 hover:-translate-y-px"
+                disabled={status === "submitting"}
+                className="w-full sm:w-auto bg-primary text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-primary-light hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300 hover:-translate-y-px"
               >
-                Send Message <i className="fas fa-paper-plane ml-2 text-xs" />
+                {status === "submitting" ? (
+                  "Sending..."
+                ) : (
+                  <>
+                    Send Message <i className="fas fa-paper-plane ml-2 text-xs" />
+                  </>
+                )}
               </button>
             </motion.form>
           </div>
