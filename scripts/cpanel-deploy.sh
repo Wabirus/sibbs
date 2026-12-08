@@ -23,8 +23,11 @@ if [ -z "$ACTIVATE_SCRIPT" ]; then
 fi
 
 echo "==> Activating Node.js environment: $ACTIVATE_SCRIPT"
+# CloudLinux's activate script references unset variables (e.g. CL_VIRTUAL_ENV)
+set +u
 # shellcheck disable=SC1090
 source "$ACTIVATE_SCRIPT"
+set -u
 
 echo "==> Node $(node -v) | npm $(npm -v)"
 
