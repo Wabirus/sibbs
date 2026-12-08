@@ -16,6 +16,11 @@ yarn-error.log*
 out/
 dist/
 build/
+*.tsbuildinfo
+
+# cPanel / Passenger runtime files
+tmp/
+server.js_bk
 
 # IDE files
 .vscode/
