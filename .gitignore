@@ -21,6 +21,7 @@ build/
 # cPanel / Passenger runtime files
 tmp/
 server.js_bk
+next-build.tar.gz
 
 # IDE files
 .vscode/

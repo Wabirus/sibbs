@@ -15,7 +15,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Pull and Deploy via cPanel API
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies and build Next.js
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          npm ci
+          npm run build
+          tar -czf next-build.tar.gz .next
+
+      - name: Pull, Upload Build, and Deploy via cPanel API
         env:
           CPANEL_HOST: "${{ secrets.CPANEL_HOST }}"
           CPANEL_USER: "${{ secrets.CPANEL_USER }}"
@@ -48,6 +65,20 @@ jobs:
           echo "$UPDATE_RES" | jq .
           if [ "$(echo "$UPDATE_RES" | jq -r '.status')" != "1" ]; then
             echo "ERROR: cPanel git pull failed."
+            exit 1
+          fi
+
+          echo "==> Uploading .next production build archive (Fileman/upload_files)"
+          UPLOAD_RES=$(curl -sS --fail-with-body \
+            -H "$AUTH_HEADER" \
+            -F "dir=${APP_ROOT}" \
+            -F "overwrite=1" \
+            -F "file-1=@next-build.tar.gz" \
+            "${BASE_URL}/Fileman/upload_files")
+
+          echo "$UPLOAD_RES" | jq .
+          if [ "$(echo "$UPLOAD_RES" | jq -r '.status')" != "1" ]; then
+            echo "ERROR: Failed to upload next-build.tar.gz to cPanel."
             exit 1
           fi
 
