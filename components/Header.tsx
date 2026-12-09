@@ -83,6 +83,16 @@ export default function Header() {
             >
               <i className="fab fa-instagram" />
             </a>
+            <a
+              href="https://wa.me/254743363186?text=Hello%20SIBBS%20Real%20Estate%2C%20I%20would%20like%20to%20inquire%20about%20your%20properties."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center w-6 h-6 bg-white/10 rounded-full text-[12px] hover:bg-[#25D366] hover:text-white transition-all duration-200"
+              aria-label="WhatsApp (+254 7433 63186)"
+              title="Chat on WhatsApp (+254 7433 63186)"
+            >
+              <i className="fab fa-whatsapp" />
+            </a>
           </div>
         </div>
       </motion.div>

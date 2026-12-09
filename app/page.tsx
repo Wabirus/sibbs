@@ -73,6 +73,16 @@ export default function Home() {
       <Testimonials />
       <Contact />
       <Footer />
+      <a
+        href="https://wa.me/254743363186?text=Hello%20SIBBS%20Real%20Estate%2C%20I%20would%20like%20to%20inquire%20about%20your%20properties."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp (+254 7433 63186)"
+        title="Chat on WhatsApp (+254 7433 63186)"
+        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/20 transition-all duration-300 hover:scale-110 hover:bg-[#1ebe5d]"
+      >
+        <i className="fab fa-whatsapp text-3xl" aria-hidden="true" />
+      </a>
     </>
   );
 }

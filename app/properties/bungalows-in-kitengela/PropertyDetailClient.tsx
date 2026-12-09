@@ -181,7 +181,7 @@ export default function PropertyDetailClient() {
                 <h2 className={styles.sectionTitle}>Location</h2>
                 <div className={styles.mapContainer}>
                     <iframe
-                        src="https://maps.google.com/maps?q=-1.5086883346582924,36.93318621349214&hl=en&z=14&output=embed"
+                        src="https://www.google.com/maps?q=-1.5086883346582924%2C36.93318621349214&hl=en&z=15&output=embed"
                         width="100%"
                         height="450"
                         style={{ border: 0, borderRadius: "16px" }}
@@ -190,6 +190,17 @@ export default function PropertyDetailClient() {
                         referrerPolicy="no-referrer-when-downgrade"
                         title="Kitengela Location Map"
                     />
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query=-1.5086883346582924%2C36.93318621349214"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 mt-4 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+                        aria-label="Open Bungalows in Kitengela, Kajiado County in Google Maps"
+                    >
+                        <i className="fas fa-map-marked-alt" aria-hidden="true" />
+                        Open in Google Maps
+                        <i className="fas fa-external-link-alt" aria-hidden="true" />
+                    </a>
                 </div>
             </motion.section>
 

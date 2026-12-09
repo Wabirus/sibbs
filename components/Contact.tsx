@@ -25,6 +25,12 @@ const contactInfo = [
     href: "tel:+254743363186",
   },
   {
+    icon: "fab fa-whatsapp",
+    label: "WhatsApp",
+    value: "+254 7433 63186",
+    href: "https://wa.me/254743363186?text=Hello%20SIBBS%20Real%20Estate%2C%20I%20would%20like%20to%20inquire%20about%20your%20properties.",
+  },
+  {
     icon: "fas fa-envelope",
     label: "Email Us",
     value: "info@wearesibbs.com",
@@ -140,10 +146,14 @@ export default function Contact() {
               viewport={viewportConfig}
               transition={springGentle}
             >
-              {contactInfo.map((item) => (
+              {contactInfo.map((item) => {
+                const isExternal = item.href.startsWith("http");
+                return (
                 <a
                   key={item.label}
                   href={item.href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
                   className="flex items-start gap-4 group p-4 rounded-xl hover:bg-white/10 transition-colors duration-200 border border-transparent hover:border-white/5"
                 >
                   <span className="flex-shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-gold to-gold-light flex items-center justify-center text-primary-dark shadow-lg shadow-gold/15">
@@ -158,7 +168,8 @@ export default function Contact() {
                     </p>
                   </div>
                 </a>
-              ))}
+                );
+              })}
 
               {/* Social links */}
               <div className="pt-6 border-t border-white/10">
